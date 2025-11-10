@@ -1,0 +1,61 @@
+以下是一个基于Python的自动点击脚本示例，使用 pyautogui 库实现基本的鼠标自动点击功能，适合在Windows、macOS或Linux系统中运行：
+
+自动点击脚本（Python）
+
+1. 安装依赖库
+
+首先需要安装 pyautogui （用于控制鼠标/键盘）和 time （用于设置延迟），在命令行中运行：
+
+
+pip install pyautogui
+ 
+
+2. 基础自动点击代码
+
+
+import pyautogui
+import time
+
+def auto_click(interval=1, duration=0.2, clicks=5):
+    """
+    自动点击鼠标左键
+    :param interval: 点击间隔时间（秒），默认1秒
+    :param duration: 鼠标按下到松开的时间（秒），默认0.2秒
+    :param clicks: 点击次数，默认5次
+    """
+    print(f"将在3秒后开始自动点击，共点击{clicks}次，间隔{interval}秒...")
+    time.sleep(3)  # 延迟3秒，用于切换到目标窗口
+    
+    for i in range(clicks):
+        # 获取当前鼠标位置并点击（可替换为固定坐标，如x=500, y=500）
+        x, y = pyautogui.position()  # 获取当前鼠标坐标
+        pyautogui.click(x, y, duration=duration)  # 点击当前位置
+        print(f"已点击 {i+1}/{clicks} 次")
+        time.sleep(interval)  # 间隔时间
+
+# 调用函数：间隔1秒点击5次（可自定义参数）
+auto_click(interval=1, clicks=5)
+ 
+
+使用说明
+
+1. 运行前准备：
+- 运行脚本后，会有 3秒延迟，请在延迟时间内将鼠标移动到需要点击的目标位置（如按钮、链接等）。
+- 若需要固定点击某个坐标（如屏幕中心），可替换 x, y = pyautogui.position() 为具体坐标，例如：
+
+x, y = 960, 540  # 假设屏幕分辨率为1920x1080，中心坐标为(960, 540)
+ 
+2. 参数调整：
+-  interval ：点击间隔（如 interval=0.5 表示每0.5秒点击一次）。
+-  clicks ：总点击次数（如 clicks=100 表示点击100次）。
+-  duration ：点击时鼠标按下的时长（数值越小点击越快）。
+3. 停止脚本：
+- 若需强制停止，可将鼠标移动到屏幕 左上角（部分系统会触发 pyautogui 的安全中断机制），或直接关闭命令行窗口。
+
+注意事项
+
+- 权限问题：macOS可能需要在“系统偏好设置→安全性与隐私”中允许终端/IDE控制鼠标。
+- 坐标获取：若需要精准点击固定位置，可先用 pyautogui.displayMousePosition() 获取实时鼠标坐标（运行后移动鼠标，命令行会显示当前坐标）。
+- 使用场景：此脚本仅用于学习和个人效率提升，请勿用于违规操作或影响他人的场景。
+
+如果需要更复杂的功能（如按图片查找位置点击、键盘输入等），可以告诉我，我会补充对应的代码示例~
