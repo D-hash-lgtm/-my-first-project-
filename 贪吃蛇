@@ -1,0 +1,111 @@
+以下是一个基于Pygame库的贪吃蛇游戏完整代码，包含基本游戏逻辑和交互功能：
+python
+
+import pygame
+import random
+
+# 初始化游戏
+pygame.init()
+
+# 游戏常量设置
+WIDTH, HEIGHT = 800, 500  # 窗口尺寸
+SIZE = 10  # 方块大小
+SPEED = 15  # 移动速度
+
+# 颜色定义
+BLACK = (0, 51, 0)
+GREEN = (0, 255, 0)
+RED = (255, 0, 0)
+
+# 创建窗口
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("贪吃蛇游戏")
+
+# 随机位置生成器
+def new_pos():
+    return (random.randrange(1, WIDTH//SIZE) * SIZE,
+            random.randrange(1, HEIGHT//SIZE) * SIZE)
+
+# 初始设置
+snake = [(WIDTH//2, HEIGHT//2)]  # 蛇身坐标列表
+direction = (SIZE, 0)  # 初始方向向右
+food = new_pos()
+score = 0
+clock = pygame.time.Clock()
+
+# 游戏主循环
+running = True
+while running:
+    # 事件处理
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_UP and direction != (0, SIZE):
+                direction = (0, -SIZE)
+            elif event.key == pygame.K_DOWN and direction != (0, -SIZE):
+                direction = (0, SIZE)
+            elif event.key == pygame.K_LEFT and direction != (SIZE, 0):
+                direction = (-SIZE, 0)
+            elif event.key == pygame.K_RIGHT and direction != (-SIZE, 0):
+                direction = (SIZE, 0)
+
+    # 移动蛇头
+    head_x, head_y = snake[0]
+    new_head = (head_x + direction[0], head_y + direction[1])
+
+    # 边界碰撞检测
+    if (new_head[0] < 0 or new_head[0] >= WIDTH or
+        new_head[1] < 0 or new_head[1] >= HEIGHT):
+        running = False
+
+    # 自碰撞检测
+    if new_head in snake:
+        running = False
+
+    # 添加新头部
+    snake.insert(0, new_head)
+
+    # 食物碰撞检测
+    if new_head == food:
+        score += 1
+        food = new_pos()
+        # 确保食物不出现在蛇身上
+        while food in snake:
+            food = new_pos()
+    else:
+        # 移除尾部（未吃到食物时）
+        snake.pop()
+
+    # 绘制元素
+    screen.fill(BLACK)
+    # 绘制蛇
+    for segment in snake:
+        pygame.draw.rect(screen, GREEN, (segment[0], segment[1], SIZE, SIZE))
+    # 绘制食物
+    pygame.draw.rect(screen, RED, (food[0], food[1], SIZE, SIZE))
+    # 刷新屏幕
+    pygame.display.update()
+
+    # 控制帧率
+    clock.tick(SPEED)# 退出游戏
+pygame.quit()
+ 
+
+代码说明：
+
+1. 游戏初始化：设置窗口尺寸、方块大小和移动速度，定义颜色常量并创建游戏窗口。
+2. 核心逻辑：
+- 蛇身使用坐标列表存储，通过插入新头部和删除尾部实现移动
+- 方向控制通过键盘上下左右键实现，防止180度反向移动
+- 随机生成食物位置，确保不会出现在蛇身上或边界外
+3. 碰撞检测：包含边界碰撞（触碰窗口边缘）和自碰撞（蛇头碰到身体）两种失败条件
+4. 绘制系统：使用Pygame的矩形绘制函数渲染蛇身和食物，黑色背景提升视觉对比
+
+运行方法：
+
+1. 确保已安装Pygame库： pip install pygame 
+2. 将代码保存为 .py 文件并运行
+3. 使用方向键控制蛇移动，吃到红色食物得分，撞到边界或自身则游戏结束
+
+这个版本代码简洁（约100行核心逻辑），保留了贪吃蛇的经典玩法，适合初学者理解基本游戏开发流程。如果想扩展功能，可以尝试添加分数显示、难度递增或游戏暂停功能。
